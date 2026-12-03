@@ -1,0 +1,784 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abhishek Bhai | Birthday Protocol ⚡</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--blue:#00eaff;
+--purple:#b65cff;
+--pink:#ff4fa3;
+--gold:#ffd166;
+}
+html{scroll-behavior:smooth}
+body{
+background:#050711;
+color:white;
+font-family:Poppins,sans-serif;
+overflow-x:hidden;
+}
+#particles{
+position:fixed;
+inset:0;
+z-index:0;
+pointer-events:none;
+}
+section{
+min-height:100vh;
+padding:100px 7%;
+position:relative;
+z-index:1;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+}
+h1,h2,.tech{font-family:Orbitron,sans-serif}
+h1{
+font-size:clamp(2.7rem,8vw,6rem);
+color:var(--blue);
+text-shadow:0 0 25px var(--blue);
+}
+h2{font-size:clamp(1.6rem,4vw,3rem);margin-bottom:25px}
+p{color:#c5c9dc;line-height:1.9}
+.blue{color:var(--blue)}
+.pink{color:var(--pink)}
+.gold{color:var(--gold)}
+.badge{
+border:1px solid var(--blue);
+color:var(--blue);
+padding:10px 20px;
+border-radius:30px;
+font-size:11px;
+letter-spacing:3px;
+margin-bottom:25px;
+}
+.btn{
+padding:14px 27px;
+border:1px solid var(--blue);
+color:white;
+background:transparent;
+border-radius:30px;
+margin:12px;
+cursor:pointer;
+font-weight:600;
+transition:.3s;
+}
+.btn:hover{
+background:var(--blue);
+color:black;
+box-shadow:0 0 25px var(--blue);
+transform:scale(1.07);
+}
+.hero{background:radial-gradient(circle,#122b50,#050711 70%)}
+.sound-panel{
+position:fixed;
+top:18px;
+right:18px;
+z-index:1000;
+}
+.sound-toggle{
+background:#11182c;
+border:1px solid var(--gold);
+color:var(--gold);
+padding:12px 18px;
+border-radius:30px;
+cursor:pointer;
+font-weight:600;
+}
+.reactor{
+width:220px;
+height:220px;
+border:5px solid var(--blue);
+border-radius:50%;
+display:grid;
+place-items:center;
+margin:45px auto;
+box-shadow:0 0 30px var(--blue),inset 0 0 30px var(--blue);
+animation:pulse 2s infinite;
+position:relative;
+cursor:pointer;
+}
+.reactor:before,.reactor:after{
+content:"";
+position:absolute;
+border:2px dashed var(--purple);
+border-radius:50%;
+inset:-17px;
+animation:spin 10s linear infinite;
+pointer-events:none;
+}
+.reactor:after{
+inset:-32px;
+border-color:var(--gold);
+animation-direction:reverse;
+animation-duration:15s;
+}
+.reactor span{
+font-size:90px;
+animation:spin 15s linear infinite;
+}
+@keyframes pulse{
+50%{box-shadow:0 0 65px var(--blue),inset 0 0 55px var(--blue)}
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:23px;
+width:100%;
+margin-top:35px;
+}
+.card{
+padding:30px 23px;
+background:linear-gradient(145deg,#151e38,#090d1d);
+border:1px solid #28466b;
+border-radius:20px;
+transition:.4s;
+}
+.card:hover{
+transform:translateY(-12px);
+border-color:var(--blue);
+box-shadow:0 0 25px #00eaff55;
+}
+.emoji{
+font-size:48px;
+display:inline-block;
+margin-bottom:15px;
+cursor:pointer;
+animation:float 3s ease-in-out infinite;
+}
+@keyframes float{
+50%{transform:translateY(-13px) rotate(8deg)}
+}
+.card h3{color:var(--blue);margin-bottom:12px}
+.joke{font-size:14px}
+#terminal{
+color:#00ff9d;
+font-family:monospace;
+margin:20px;
+min-height:25px;
+}
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:20px;
+width:100%;
+margin-top:30px;
+}
+.gallery div{
+height:170px;
+border-radius:20px;
+display:grid;
+place-items:center;
+font-size:65px;
+background:linear-gradient(135deg,#10244a,#34144b);
+border:1px solid #61478c;
+transition:.4s;
+cursor:pointer;
+}
+.gallery div:hover{
+transform:scale(1.08) rotate(3deg);
+box-shadow:0 0 30px var(--purple);
+}
+.adult{
+background:radial-gradient(circle at center,#39112e,#100716 65%,#050711);
+}
+.adult .card{
+background:linear-gradient(145deg,#30132c,#130b20);
+border-color:#a43a81;
+}
+.adult .card h3{color:#ff78c4}
+.adult .emoji{
+font-size:55px;
+animation:adultFloat 2s ease-in-out infinite;
+}
+@keyframes adultFloat{
+0%,100%{transform:translateY(0) rotate(-8deg)}
+50%{transform:translateY(-15px) rotate(8deg) scale(1.15)}
+}
+.adult-banner{
+font-size:clamp(2rem,6vw,4rem);
+animation:neon 1.5s infinite alternate;
+}
+@keyframes neon{
+from{text-shadow:0 0 10px var(--pink)}
+to{text-shadow:0 0 35px var(--pink),0 0 60px purple}
+}
+.secret{
+display:none;
+max-width:600px;
+padding:25px;
+margin:15px auto;
+border:1px dashed var(--purple);
+border-radius:18px;
+background:#a855f722;
+color:#e9d5ff;
+}
+.cake{
+font-size:110px;
+animation:bounce 2s infinite;
+margin:30px;
+cursor:pointer;
+}
+@keyframes bounce{50%{transform:translateY(-20px)}}
+.sound-clicked{
+animation:electricFlash .4s ease;
+}
+@keyframes electricFlash{
+50%{filter:brightness(2.5) drop-shadow(0 0 20px #00eaff)}
+}
+.floating{
+position:fixed;
+z-index:999;
+pointer-events:none;
+font-size:30px;
+animation:floatUp 4s linear forwards;
+}
+@keyframes floatUp{
+to{transform:translateY(-100vh) rotate(360deg);opacity:0}
+}
+footer{
+position:relative;
+z-index:1;
+text-align:center;
+padding:35px;
+color:#777;
+}
+@media(max-width:600px){
+section{padding:80px 6%}
+.reactor{width:170px;height:170px}
+.reactor span{font-size:70px}
+.cards{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<canvas id="particles"></canvas>
+
+<div class="sound-panel">
+<button class="sound-toggle" id="soundToggle">
+🔊 SOUND: ON
+</button>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+<div class="badge">⚡ CLASSIFIED BIRTHDAY PROJECT ⚡</div>
+<p class="tech">ELECTRICAL ENGINEERING DEPARTMENT</p>
+<h1>ABHISHEK<br>BHAI</h1>
+<p class="gold">The Legend. The Engineer. The Birthday Boy.</p>
+
+<div class="reactor sound-item" data-sound="electric">
+<span>⚡</span>
+</div>
+
+<div id="terminal">INITIALIZING BIRTHDAY PROTOCOL...</div>
+
+<button class="btn" onclick="activate()">
+ACTIVATE BIRTHDAY MODE ⚡
+</button>
+
+<button class="btn" onclick="document.getElementById('birthday').scrollIntoView()">
+ENTER THE EXPERIENCE ↓
+</button>
+</section>
+
+<!-- INTRO -->
+<section>
+<h2>WELCOME TO YOUR <span class="blue">NEW CIRCUIT</span></h2>
+<p style="max-width:650px">
+Abhishek Bhai, ek aur saal successfully complete!
+Age badh rahi hai, experience badh raha hai,
+lekin harkatein abhi bhi engineering first year wali hain. 😂
+Aaj koi assignment nahi, koi practical nahi,
+bas full-on birthday celebration!
+</p>
+
+<div class="cards">
+<div class="card">
+<div class="emoji sound-item" data-sound="electric">⚡</div>
+<h3>VOLTAGE</h3>
+<p>Tumhari energy ka level hamesha high rahe, bas bill low aaye!</p>
+</div>
+
+<div class="card">
+<div class="emoji sound-item" data-sound="charging">🔋</div>
+<h3>BATTERY</h3>
+<p>Life mein happiness ki battery kabhi low na ho.</p>
+</div>
+
+<div class="card">
+<div class="emoji sound-item" data-sound="connection">🔌</div>
+<h3>CONNECTION</h3>
+<p>Success se connection strong rahe aur problems se permanently disconnection!</p>
+</div>
+</div>
+</section>
+
+<!-- ENGINEERING JOKES -->
+<section>
+<h2>ENGINEERING <span class="blue">ROAST ZONE</span> 😂</h2>
+<p>Warning: Yahan engineering students ki feelings hurt ho sakti hain.</p>
+
+<div class="cards">
+<div class="card">
+<div class="emoji sound-item" data-sound="electric">⚡</div>
+<h3>OHM'S LAW</h3>
+<p class="joke">V = IR. Abhishek Bhai ka padhai ke prati resistance itna high hai ki voltage bhi give up kar de!</p>
+</div>
+
+<div class="card">
+<div class="emoji sound-item" data-sound="mechanical">🔧</div>
+<h3>KIRCHHOFF'S LAW</h3>
+<p class="joke">Circuit mein current conserve hota hai, lekin bhai ke account mein paisa conserve nahi hota!</p>
+</div>
+
+<div class="card">
+<div class="emoji sound-item" data-sound="mechanical">📚</div>
+<h3>EXAM SPECIAL</h3>
+<p class="joke">Syllabus 100%, preparation 5%, aur confidence 1000 volts!</p>
+</div>
+
+<div class="card">
+<div class="emoji sound-item" data-sound="bulb">💡</div>
+<h3>ENGINEERING LIFE</h3>
+<p class="joke">Engineer ki life mein do hi cheezein permanent hain: pending assignments aur unexpected problems!</p>
+</div>
+
+<div class="card">
+<div class="emoji sound-item" data-sound="mechanical">🔬</div>
+<h3>PRACTICAL FILE</h3>
+<p class="joke">Experiment khud nahi aata, lekin observation copy karne mein PhD hai!</p>
+</div>
+
+<div class="card">
+<div class="emoji sound-item" data-sound="digital">💻</div>
+<h3>ENGINEER'S BRAIN</h3>
+<p class="joke">Dimaag 24/7 ON hai, bas kabhi-kabhi output nahi deta!</p>
+</div>
+</div>
+</section>
+
+<!-- 18+ MASTI -->
+<section class="adult">
+<div class="badge" style="border-color:#ff4fa3;color:#ff78c4">
+🔞 RESTRICTED HUMOUR ZONE
+</div>
+
+<h2 class="adult-banner">18+ MASTI ZONE 😏</h2>
+<p>Bhai, yahan thodi naughty engineering chalegi. Apni responsibility par enter karna! 😂</p>
+
+<div class="cards">
+<div class="card">
+<div class="emoji sound-item" data-sound="masti">😏</div>
+<h3>HIGH VOLTAGE ROMANCE</h3>
+<p class="joke">Bhai ko aisi connection chahiye jisme chemistry bhi ho, current bhi ho aur resistance bilkul zero! 😂</p>
+</div>
+
+<div class="card">
+<div class="emoji sound-item" data-sound="masti">🍑</div>
+<h3>SHOCKING ATTRACTION</h3>
+<p class="joke">Kuch attractions itni powerful hoti hain ki engineer bhi apna control system bhool jaata hai!</p>
+</div>
+
+<div class="card">
+<div class="emoji sound-item" data-sound="masti">🍆</div>
+<h3>ENGINEERING DESIGN</h3>
+<p class="joke">Design chahe kitna bhi advanced ho, practical performance hi asli test hota hai! 😭</p>
+</div>
+
+<div class="card">
+<div class="emoji sound-item" data-sound="masti">🔥</div>
+<h3>OVERHEATING ALERT</h3>
+<p class="joke">AC kharab nahi hai bhai, kuch thoughts hi temperature badha rahe hain!</p>
+</div>
+
+<div class="card">
+<div class="emoji sound-item" data-sound="masti">💋</div>
+<h3>SHORT CIRCUIT</h3>
+<p class="joke">Ek cute smile aur bhai ka poora control panel hang!</p>
+</div>
+
+<div class="card">
+<div class="emoji sound-item" data-sound="masti">🥵</div>
+<h3>THERMAL RUNAWAY</h3>
+<p class="joke">Temperature badh raha hai, lekin reason weather report mein nahi milega!</p>
+</div>
+</div>
+
+<div style="font-size:45px;margin-top:35px">
+😈 💋 🔥 🍑 😏 🍆
+</div>
+<p class="pink" style="margin-top:15px">
+CAUTION: ENGINEER UNDER EXTREME TEMPTATION!
+</p>
+</section>
+
+<!-- SECRET FILES -->
+<section>
+<h2>TOP SECRET <span class="pink">ENGINEER FILES</span></h2>
+<p>Abhishek Bhai ke kuch classified secrets discover hue hain.</p>
+
+<button class="btn" onclick="reveal('secret1')">FILE 001: REAL PERSONALITY</button>
+<div class="secret" id="secret1">
+Bahar se electrical engineer, andar se full-time comedian.
+Aur common sense ka connection kabhi-kabhi disconnected!
+</div>
+
+<button class="btn" onclick="reveal('secret2')">FILE 002: LOVE LIFE</button>
+<div class="secret" id="secret2">
+Relationship status: Searching for a stable connection.
+Requirements: High chemistry, low resistance and unlimited current! 😂
+</div>
+
+<button class="btn" onclick="reveal('secret3')">FILE 003: FUTURE</button>
+<div class="secret" id="secret3">
+Prediction: Success incoming! Financial condition: Soon to be highly conductive.
+Bank balance: Currently under maintenance.
+</div>
+</section>
+
+<!-- ELECTRICAL GALLERY -->
+<section>
+<h2>THE ELECTRICAL <span class="blue">UNIVERSE</span></h2>
+<p>Engineer's dream world! ⚡</p>
+
+<div class="gallery">
+<div class="sound-item" data-sound="electric">⚡</div>
+<div class="sound-item" data-sound="connection">🔌</div>
+<div class="sound-item" data-sound="charging">🔋</div>
+<div class="sound-item" data-sound="bulb">💡</div>
+<div class="sound-item" data-sound="magnetic">🧲</div>
+<div class="sound-item" data-sound="mechanical">⚙️</div>
+<div class="sound-item" data-sound="electric">🔥</div>
+<div class="sound-item" data-sound="digital">🔬</div>
+</div>
+</section>
+
+<!-- FINAL BIRTHDAY -->
+<section id="birthday">
+<div class="cake sound-item" data-sound="birthday">🎂</div>
+<h1>HAPPY BIRTHDAY!</h1>
+<h2 class="gold">ABHISHEK BHAI ❤️</h2>
+
+<p style="max-width:650px">
+Bhai, life ke har circuit mein success mile.
+Har problem ka solution mile, har dream reality bane,
+aur happiness ki supply kabhi interrupt na ho.
+Hamesha aise hi haste rehna, sabko entertain karte rehna
+aur life mein bahut aage jaana.
+
+Ek baar phir se, HAPPY BIRTHDAY BHAI! ❤️⚡
+</p>
+
+<button class="btn" onclick="celebrate()">
+LAUNCH BIRTHDAY FIREWORKS 🎆
+</button>
+
+<h2 id="finalMessage" class="gold" style="margin-top:25px"></h2>
+</section>
+
+<footer>
+MADE WITH ⚡, LOVE AND FRIENDSHIP
+<br>PROJECT: ABHISHEK BHAI BIRTHDAY PROTOCOL
+<br>© 2026
+</footer>
+
+<script>
+// ==========================================
+// AUDIO ENGINE
+// ==========================================
+
+let audioContext = null;
+let soundEnabled = true;
+
+function initializeAudio() {
+    if (!audioContext) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+
+        if (!AudioCtx) return false;
+
+        audioContext = new AudioCtx();
+    }
+
+    if (audioContext.state === "suspended") {
+        audioContext.resume().catch(console.warn);
+    }
+
+    return true;
+}
+
+// ==========================================
+// SOUND GENERATOR
+// ==========================================
+
+function makeTone(startFreq, endFreq, duration, type = "sine", volume = 0.12) {
+    if (!soundEnabled || !initializeAudio()) return;
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    const now = audioContext.currentTime;
+
+    oscillator.type = type;
+
+    oscillator.frequency.setValueAtTime(startFreq, now);
+    oscillator.frequency.exponentialRampToValueAtTime(
+        Math.max(1, endFreq),
+        now + duration
+    );
+
+    gain.gain.setValueAtTime(volume, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start(now);
+    oscillator.stop(now + duration);
+}
+
+// ==========================================
+// INDIVIDUAL SOUND EFFECTS
+// ==========================================
+
+function playElectricSound() {
+    makeTone(1200, 100, 0.3, "sawtooth");
+}
+
+function playConnectionSound() {
+    makeTone(250, 1000, 0.25, "square");
+}
+
+function playChargingSound() {
+    makeTone(150, 1200, 0.7, "sine");
+}
+
+function playBulbSound() {
+    makeTone(300, 1500, 0.35, "triangle");
+}
+
+function playMechanicalSound() {
+    makeTone(400, 150, 0.2, "square");
+}
+
+function playMagneticSound() {
+    makeTone(700, 200, 0.5, "sine");
+}
+
+function playDigitalSound() {
+    makeTone(900, 400, 0.15, "square");
+}
+
+function playMastiSound() {
+    makeTone(500, 850, 0.15, "triangle");
+
+    setTimeout(() => {
+        makeTone(850, 450, 0.2, "triangle");
+    }, 150);
+}
+
+function playBirthdaySound() {
+    [523, 659, 784, 1047].forEach((frequency, index) => {
+        setTimeout(() => {
+            makeTone(frequency, frequency, 0.3, "sine");
+        }, index * 150);
+    });
+}
+
+// ==========================================
+// SOUND ROUTER
+// ==========================================
+
+function playSound(type) {
+    const sounds = {
+        electric: playElectricSound,
+        connection: playConnectionSound,
+        charging: playChargingSound,
+        bulb: playBulbSound,
+        mechanical: playMechanicalSound,
+        magnetic: playMagneticSound,
+        digital: playDigitalSound,
+        masti: playMastiSound,
+        birthday: playBirthdaySound
+    };
+
+    if (sounds[type]) {
+        sounds[type]();
+    }
+}
+
+// ==========================================
+// SOUND ON / OFF BUTTON
+// ==========================================
+
+document.getElementById("soundToggle").addEventListener("click", function() {
+    soundEnabled = !soundEnabled;
+
+    this.innerText = soundEnabled
+        ? "🔊 SOUND: ON"
+        : "🔇 SOUND: OFF";
+
+    if (soundEnabled) {
+        initializeAudio();
+        playElectricSound();
+    }
+});
+
+// ==========================================
+// INTERACTIVE ICON DETECTION
+// ==========================================
+
+document.addEventListener("click", function(event) {
+    const element = event.target.closest(".sound-item");
+
+    if (!element || !soundEnabled) return;
+
+    initializeAudio();
+
+    const soundType = element.dataset.sound || "electric";
+
+    element.classList.remove("sound-clicked");
+    void element.offsetWidth;
+    element.classList.add("sound-clicked");
+
+    playSound(soundType);
+
+    setTimeout(() => {
+        element.classList.remove("sound-clicked");
+    }, 400);
+});
+
+// ==========================================
+// PARTICLE BACKGROUND
+// ==========================================
+
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+resize();
+window.addEventListener("resize", resize);
+
+for (let i = 0; i < 100; i++) {
+    particles.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: Math.random() * 2 + 1,
+        speed: Math.random() * 1.5 + 0.3
+    });
+}
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach(p => {
+        p.y -= p.speed;
+
+        if (p.y < 0) {
+            p.y = canvas.height;
+            p.x = Math.random() * canvas.width;
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+
+        ctx.fillStyle = "#00eaff";
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = "#00eaff";
+        ctx.fill();
+    });
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+
+// ==========================================
+// BIRTHDAY MODE
+// ==========================================
+
+function activate() {
+    initializeAudio();
+
+    document.getElementById("terminal").innerText =
+        "SYSTEM ONLINE ✓ | VOLTAGE: 1000V | ABHISHEK BHAI MODE ACTIVATED!";
+
+    playElectricSound();
+
+    floatingEmojis(["⚡", "🔥", "🎉", "🎂"]);
+}
+
+// ==========================================
+// SECRET MESSAGES
+// ==========================================
+
+function reveal(id) {
+    const element = document.getElementById(id);
+
+    const isOpen = element.style.display === "block";
+
+    element.style.display = isOpen ? "none" : "block";
+
+    if (!isOpen) {
+        initializeAudio();
+        playDigitalSound();
+        floatingEmojis(["🔓", "⚡", "🎉"]);
+    }
+}
+
+// ==========================================
+// FLOATING EMOJIS
+// ==========================================
+
+function floatingEmojis(list) {
+    for (let i = 0; i < 25; i++) {
+        const element = document.createElement("div");
+
+        element.className = "floating";
+
+        element.innerText =
+            list[Math.floor(Math.random() * list.length)];
+
+        element.style.left = Math.random() * 100 + "vw";
+        element.style.bottom = "-40px";
+
+        document.body.appendChild(element);
+
+        setTimeout(() => element.remove(), 4000);
+    }
+}
+
+// ==========================================
+// BIRTHDAY FIREWORKS
+// ==========================================
+
+function celebrate() {
+    initializeAudio();
+    playBirthdaySound();
+
+    floatingEmojis([
+        "🎆", "🎇", "🎉", "🎂",
+        "⚡", "❤️", "🥳", "🔥"
+    ]);
+
+    document.getElementById("finalMessage").innerText =
+        "⚡ HAPPY BIRTHDAY ABHISHEK BHAI! ⚡";
+}
+
+</script>
+</body>
+</html>
